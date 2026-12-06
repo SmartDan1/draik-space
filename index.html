@@ -71,6 +71,8 @@ h2{font-size:clamp(28px,4vw,44px)}
 .ph::after{content:"";position:absolute;left:12%;right:12%;top:100%;height:clamp(40px,7vw,90px);background:linear-gradient(rgba(255,59,31,.4),rgba(255,59,31,0));clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);transform:rotate(calc(var(--r)*-1));transform-origin:top}
 .scr{position:relative;height:100%;border-radius:clamp(9px,1.4vw,16px);overflow:hidden;background:linear-gradient(#3a2a22,#151311)}
 .pp{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scr video,.mini video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.tm,.sub{z-index:2}
 .sub em{font-style:normal;color:var(--acc)}
 .tm{position:absolute;left:8%;top:7%;background:rgba(0,0,0,.55);color:#fff;font:700 clamp(8px,.9vw,11px) Manrope,sans-serif;padding:2px 6px;border-radius:5px}
 .sub{position:absolute;left:8%;right:8%;bottom:12%;box-shadow:0 4px 12px rgba(0,0,0,.35);background:#f2efe8;color:#121110;border-radius:6px;padding:4px 6px;text-align:center;font-weight:800;font-size:clamp(9px,1.05vw,14px);line-height:1.2}
@@ -89,15 +91,15 @@ h2{font-size:clamp(28px,4vw,44px)}
       <h1>Длинное видео — в <b>вертикальные клипы</b> за минуты</h1>
       <p class="lead">Нейросеть смотрит подкаст, стрим или интервью, находит самые цепляющие моменты и собирает из них ролики 9:16 с субтитрами — для Shorts, Reels, TikTok и VK.</p>
       <div class="cta">
-        <button type="button" class="btn" data-auth="up">Попробовать бесплатно</button>
-        <a class="btn ghost" href="#example">Смотреть пример</a>
+        <a class="btn" href="#example">Смотреть пример</a>
+        <a class="btn ghost" href="#pricing">Тарифы</a>
       </div>
     </div>
     <div class="stage" role="img" aria-label="Из длинного видео вырезаны три вертикальных клипа с оценками 98, 94 и 91">
       <div class="phones">
-        <div class="ph" style="--r:-5deg"><span class="sc">98</span><div class="scr"><svg class="pp" data-p="0" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="tm">0:51</span><b class="sub">Деньги — <em>не всё</em></b></div></div>
-        <div class="ph" style="--r:0deg"><span class="sc">94</span><div class="scr"><svg class="pp" data-p="1" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="tm">0:57</span><b class="sub">Чуть не <em>уволился</em></b></div></div>
-        <div class="ph" style="--r:5deg"><span class="sc">91</span><div class="scr"><svg class="pp" data-p="2" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="tm">0:48</span><b class="sub">Вот это <em>поворот</em></b></div></div>
+        <div class="ph" style="--r:-5deg"><span class="sc">98</span><div class="scr"><svg class="pp" data-p="0" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><video muted loop playsinline autoplay preload="metadata" src="clip1.mp4"></video><span class="tm">0:51</span><b class="sub">Деньги — <em>не всё</em></b></div></div>
+        <div class="ph" style="--r:0deg"><span class="sc">94</span><div class="scr"><svg class="pp" data-p="1" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><video muted loop playsinline autoplay preload="metadata" src="clip2.mp4"></video><span class="tm">0:57</span><b class="sub">Чуть не <em>уволился</em></b></div></div>
+        <div class="ph" style="--r:5deg"><span class="sc">91</span><div class="scr"><svg class="pp" data-p="2" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><video muted loop playsinline autoplay preload="metadata" src="clip3.mp4"></video><span class="tm">0:48</span><b class="sub">Вот это <em>поворот</em></b></div></div>
       </div>
       <svg class="tl" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
         <rect x="2" y="2" width="1196" height="80" rx="12" fill="#1c1a18" stroke="#34302b"/>
@@ -184,7 +186,9 @@ h2{font-size:clamp(28px,4vw,44px)}
 .plan h3{font-size:20px}
 .price{font-family:Unbounded,sans-serif;font-size:clamp(30px,3.4vw,40px);white-space:nowrap}
 .price small{font-family:Manrope,sans-serif;font-size:15px;color:var(--mute);font-weight:600}
-.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;flex:1}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;flex:1;align-content:start}
+.plan li.no{color:var(--mute)}
+.plan li.no::before{border:0;transform:none;width:auto;height:auto;top:0;content:"✕";color:var(--mute);font-weight:800}
 .plan li{padding-left:28px;position:relative}
 .plan li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:9px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(-45deg)}
 .plan .btn{width:100%}
@@ -201,7 +205,6 @@ h2{font-size:clamp(28px,4vw,44px)}
       <button type="button" data-p="y" aria-pressed="false">Год −20%</button>
     </div>
     <div class="plans" id="plans"></div>
-    <p class="note" style="margin-top:18px">Цены и состав тарифов — образец, замените на свои.</p>
   </div>
 </section>
 
@@ -219,7 +222,7 @@ h2{font-size:clamp(28px,4vw,44px)}
     <details><summary>Какие видео подходят?</summary><p>Подкасты, стримы, интервью, влоги и лекции длиной от 2 минут до 3 часов — по ссылке YouTube или файлом.</p></details>
     <details><summary>Что такое оценка виральности?</summary><p>Нейросеть оценивает каждый фрагмент по силе хука, эмоциям и темпу речи и ставит балл до 100. Чем выше — тем больше шансов, что клип досмотрят.</p></details>
     <details><summary>Можно ли редактировать клипы?</summary><p>Да: текст субтитров, их стиль, музыку и границы фрагмента можно поменять перед выгрузкой.</p></details>
-    <details><summary>Есть ли бесплатный тариф?</summary><p>Да, регистрация бесплатная, а на стартовом тарифе можно попробовать сервис на нескольких видео.</p></details>
+    <details><summary>Есть ли бесплатный тариф?</summary><p>Регистрация бесплатная, но нарезка видео доступна только на тарифах «Про» и «Студия».</p></details>
   </div>
 </section>
 
@@ -231,7 +234,7 @@ h2{font-size:clamp(28px,4vw,44px)}
 <section class="band start" id="start">
   <div class="wrap">
     <h2>Первые клипы — уже сегодня</h2>
-    <button type="button" class="btn" data-auth="up">Создать аккаунт бесплатно</button>
+    <button type="button" class="btn" data-auth="up">Создать аккаунт</button>
   </div>
 </section>
 
@@ -352,10 +355,10 @@ const CONFIG={
     {t:"Совет, который всё изменил",s:84,a:"1:21:10",b:"1:21:58"},
     {t:"Что бы я сделал иначе",s:80,a:"1:37:02",b:"1:37:49"}
   ];
-  $('#clips').innerHTML=clips.map((c,i)=>`<article class="clip"><div class="mini"><svg class="pp" data-p="${i%3}" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div><div><h3>${c.t}</h3><div class="score"><i style="width:${c.s*0.6}px"></i>${c.s}</div><div class="tc">${c.a} – ${c.b}</div></div></article>`).join('');
+  $('#clips').innerHTML=clips.map((c,i)=>`<article class="clip"><div class="mini"><svg class="pp" data-p="${i%3}" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><video muted loop playsinline autoplay preload="metadata" src="clip${i%3+1}.mp4"></video></div><div><h3>${c.t}</h3><div class="score"><i style="width:${c.s*0.6}px"></i>${c.s}</div><div class="tc">${c.a} – ${c.b}</div></div></article>`).join('');
 
   const plans=[
-    {id:'start',n:"Старт",m:0,d:"Чтобы попробовать",f:["3 видео в месяц","до 30 минут каждое","до 5 клипов из видео","субтитры и обрезка 9:16"],c:"Начать бесплатно"},
+    {id:'start',n:"Старт",m:0,d:"Просто аккаунт",f:["личный кабинет","история заказов","-нарезка видео недоступна"],c:"Зарегистрироваться"},
     {id:'pro',n:"Про",m:990,d:"Для авторов и клипмейкеров",f:["30 видео в месяц","до 3 часов каждое","до 30 клипов из видео","оценка виральности","без водяного знака"],c:"Выбрать Про",hot:1},
     {id:'studio',n:"Студия",m:2490,d:"Для команд и агентств",f:["безлимит видео","до 3 часов каждое","приоритетная обработка","свои шаблоны субтитров","поддержка в Telegram"],c:"Выбрать Студию"}
   ];
@@ -365,7 +368,7 @@ const CONFIG={
   const drawPlans=()=>{
     $('#plans').innerHTML=plans.map((x,i)=>{
       const v=price(x,per);
-      return `<div class="plan${x.hot?' hot':''}">${x.hot?'<span class="tag">Популярный</span>':''}<div><h3>${x.n}</h3><span class="note">${x.d}</span></div><div class="price">${fmt(v)} ₽ <small>/ мес${per==='y'&&v?', при оплате за год':''}</small></div><ul>${x.f.map(i=>`<li>${i}</li>`).join('')}</ul><button type="button" class="btn${x.hot?'':' ghost'}" data-plan="${i}">${x.c}</button></div>`;
+      return `<div class="plan${x.hot?' hot':''}">${x.hot?'<span class="tag">Популярный</span>':''}<div><h3>${x.n}</h3><span class="note">${x.d}</span></div><div class="price">${fmt(v)} ₽ <small>/ мес${per==='y'&&v?', при оплате за год':''}</small></div><ul>${x.f.map(i=>i[0]==='-'?`<li class="no">${i.slice(1)}</li>`:`<li>${i}</li>`).join('')}</ul><button type="button" class="btn${x.hot?'':' ghost'}" data-plan="${i}">${x.c}</button></div>`;
     }).join('');
   };
   drawPlans();
@@ -406,6 +409,8 @@ const CONFIG={
     <rect x="54.5" y="94" width="11" height="12" rx="5" transform="rotate(-32 60 104)" fill="#4a4643"/>
     <g fill="#fff"><rect x="8" y="5" width="23" height="2" rx="1"/><rect x="34" y="5" width="23" height="2" rx="1" opacity=".9"/><rect x="60" y="5" width="23" height="2" rx="1" opacity=".35"/></g>`};
   document.querySelectorAll('svg.pp').forEach(v=>v.innerHTML=person(+v.dataset.p));
+  // видео clip1-3.mp4 лежат рядом с index.html; если файла нет — остаётся рисунок
+  document.querySelectorAll('video').forEach(v=>v.addEventListener('error',()=>v.remove()));
 
   // ---------- бэкенд: Supabase или демо ----------
   let user=null,after=null;
